@@ -2,4 +2,9 @@
 <resources>
 
     <style name="Theme.TasbhiCounter" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.TasbhiCounter.Splash" parent="Theme.SplashScreen">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/counter</item>
+        <item name="android:windowSplashScreenBackground">@color/white</item>
+        <item name="postSplashScreenTheme">@style/Theme.TasbhiCounter</item>
+    </style>
 </resources>
