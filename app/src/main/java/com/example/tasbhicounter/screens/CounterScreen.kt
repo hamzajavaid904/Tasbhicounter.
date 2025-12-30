@@ -1,8 +1,5 @@
 package com.example.tasbhicounter.screens
 
-import android.R.attr.contentDescription
-import android.R.attr.tint
-import android.graphics.drawable.Icon
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
@@ -29,7 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,7 +38,6 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButtonDefaults.Icon
 import androidx.compose.material3.TextButton
 
 
@@ -77,25 +72,25 @@ fun TasbhiCounterScreen() {
             )
         }
         if (showEditDialog){
-            var nameinput by remember { mutableStateOf(tasbihName) }
-            var roundinput by remember { mutableStateOf(maxCount.toString()) }
-            var countinput by remember { mutableStateOf(count.toString()) }
+            var nameInput by remember { mutableStateOf(tasbihName) }
+            var roundInput by remember { mutableStateOf(maxCount.toString()) }
+            var countInput by remember { mutableStateOf(count.toString()) }
 
             AlertDialog(onDismissRequest = {showEditDialog = false}, title = {Text("Edit tasbih")},
 
                 text = {
                     Column {
-                        OutlinedTextField(value = nameinput, onValueChange = {nameinput = it}, label = {Text("Name")}, singleLine = true)
+                        OutlinedTextField(value = nameInput, onValueChange = {nameInput = it}, label = {Text("Name")}, singleLine = true)
                         Spacer(Modifier.height(8.dp))
-                        OutlinedTextField(value = roundinput, onValueChange = {roundinput = it.filter { c -> c.isDigit() }}, label = {Text("Max count")}, singleLine = true )
+                        OutlinedTextField(value = roundInput, onValueChange = {roundInput = it.filter { c -> c.isDigit() }}, label = {Text("Max count")}, singleLine = true )
                         Spacer(Modifier.height(8.dp))
-                        OutlinedTextField(value = countinput, onValueChange = {countinput = it.filter { c -> c.isDigit() }}, label = {Text("current count")}, singleLine = true )
+                        OutlinedTextField(value = countInput, onValueChange = {countInput = it.filter { c -> c.isDigit() }}, label = {Text("current count")}, singleLine = true )
                     }
                 },
                 confirmButton = {
-                    TextButton(onClick = {tasbihName = nameinput.ifBlank { tasbihName }
-                    maxCount = roundinput.toIntOrNull()?.takeIf { it > 0 }?:maxCount
-                        count = countinput.toIntOrNull()?.coerceAtLeast(0) ?:count
+                    TextButton(onClick = {tasbihName = nameInput.ifBlank { tasbihName }
+                    maxCount = roundInput.toIntOrNull()?.takeIf { it > 0 }?:maxCount
+                        count = countInput.toIntOrNull()?.coerceAtLeast(0) ?:count
 
                         showEditDialog = false
                     })
